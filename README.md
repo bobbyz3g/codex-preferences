@@ -2,9 +2,21 @@
 
 以本仓库的英文 `AGENTS.md` 为全局指令来源，`AGENTS.zh-CN.md` 为对应中文版，两个版本同步维护。两台电脑分别拉取仓库，再运行安装脚本。项目专属规则仍放在项目自己的 `AGENTS.md` 中。
 
+## 搭配 pstack-codex 使用（可选）
+
+全局指令可以独立使用。遇到需要追查原因、比较设计或验证修复的任务，推荐搭配 [pstack-codex](https://github.com/bobbyz3g/pstack-codex)。全局指令保留日常偏好和授权边界，插件按任务提供具体的调查和验证步骤。
+
+按插件 README 安装后，在 Codex 中显式调用技能。用 `$pstack-codex:poteto-mode` 按任务选择流程，也可以直接指定专项技能。
+
+```text
+$pstack-codex:poteto-mode 导出任务取消后偶尔仍显示成功。查明原因，修复并验证。
+$pstack-codex:architect 比较两种管理导出任务状态的方案，给出建议，暂不改代码。
+$pstack-codex:no-comments 只读审查本次改动中的注释，指出哪些可以删、哪些约束需要保留。
+```
+
 ## 文件
 
-- `AGENTS.md`：从现有全局指令直接复制的共享版本。
+- `AGENTS.md`：安装到 Codex 全局目录的英文指令。
 - `AGENTS.zh-CN.md`：供阅读和核对的中文版，与英文版保持含义和结构一致；安装脚本仍只安装英文 `AGENTS.md`。
 - `install.ps1`：兼容 Windows PowerShell 5.1 及 PowerShell 7。
 - `.gitattributes`：统一版本库中的文本换行规则。
